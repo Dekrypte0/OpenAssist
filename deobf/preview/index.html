@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<title>Chess Assist — popup preview</title>
+		<meta charset="utf-8">
+		<link rel="stylesheet" href="../../assets/ain.css">
+		<style>html,body{width:276px;height:276px;overflow:hidden;background:#2b0508}</style>
+		<script>
+			/* Minimal chrome.storage stub so the real popup can boot outside an extension. */
+			(function () {
+				'use strict';
+				const store = Object.create(null);
+				const listeners = [];
+				function fire(changes) {
+					for (const fn of listeners.slice()) fn(changes, 'local');
+				}
+				function read(keys) {
+					const out = {};
+					if (keys === null || keys === undefined) {
+						for (const k in store) out[k] = store[k];
+						return out;
+					}
+					if (typeof keys === 'string') {
+						if (keys in store) out[keys] = store[keys];
+						return out;
+					}
+					if (Array.isArray(keys)) {
+						for (const k of keys) if (k in store) out[k] = store[k];
+						return out;
+					}
+					for (const k in keys) out[k] = k in store ? store[k] : keys[k];
+					return out;
+				}
+				window.chrome = {
+					storage: {
+						local: {
+							get(keys, cb) { setTimeout(() => cb(read(keys)), 0); },
+							set(items, cb) {
+								const changes = {};
+								for (const k in items) {
+									changes[k] = { oldValue: store[k], newValue: items[k] };
+									store[k] = items[k];
+								}
+								setTimeout(() => { if (cb) cb(); fire(changes); }, 0);
+							}
+						},
+						onChanged: { addListener(fn) { listeners.push(fn); } }
+					}
+				};
+			})();
+		</script>
+		<script src="../../assets/unlock.js" defer></script>
+		<script src="../../assets/upo.js" defer></script>
+	</head>
+	<body></body>
+</html>

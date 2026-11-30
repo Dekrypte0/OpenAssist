@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Chess Assist — Offline</title>
+		<meta name="description" content="Chess Assist v28.5 runs fully offline in this build.">
+		<meta name="theme-color" content="#712723">
+		<style>
+			@font-face { font-family: lgaf; src: url(./font.ttf); }
+			* { margin: 0; padding: 0; box-sizing: border-box; }
+			html, body { height: 100%; }
+			body {
+				font-family: lgaf, system-ui, sans-serif;
+				background:
+					radial-gradient(120% 90% at 50% -20%, rgba(178, 94, 83, 0.28) 0%, rgba(17, 17, 17, 0) 60%),
+					#111;
+				color: #f4e7e4;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				padding: 32px 18px;
+				-webkit-font-smoothing: antialiased;
+			}
+			main {
+				width: min(520px, 100%);
+				border: 1px solid rgba(178, 94, 83, 0.45);
+				border-radius: 14px;
+				background: linear-gradient(180deg, rgba(58, 7, 10, 0.72) 0%, rgba(17, 17, 17, 0.94) 46%);
+				box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+				padding: 30px 28px 26px;
+			}
+			header { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+			header img { width: 44px; height: 44px; border-radius: 10px; }
+			h1 { font-size: 23px; letter-spacing: 0.4px; color: #fff; font-weight: normal; }
+			.sub { font-size: 13px; color: rgb(252, 231, 130); letter-spacing: 1.1px; text-transform: uppercase; margin-bottom: 22px; }
+			p { font-size: 14.5px; line-height: 1.62; color: #d9c9c6; }
+			.status {
+				display: grid;
+				grid-template-columns: 1fr auto;
+				gap: 2px 16px;
+				margin: 22px 0;
+				border: 1px solid rgba(255, 255, 255, 0.08);
+				border-radius: 10px;
+				overflow: hidden;
+			}
+			.status div {
+				padding: 11px 14px;
+				font-size: 14px;
+				background: rgba(255, 255, 255, 0.02);
+			}
+			.status div:nth-child(odd) { color: #cdb9b5; }
+			.status div:nth-child(even) { color: #8ee89a; text-align: right; }
+			.status div:nth-child(4n + 3), .status div:nth-child(4n + 4) { background: rgba(0, 0, 0, 0.18); }
+			.modes {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 7px;
+				margin: 20px 0 22px;
+			}
+			.modes span {
+				font-size: 12.5px;
+				letter-spacing: 0.6px;
+				padding: 5px 10px;
+				border-radius: 999px;
+				border: 1px solid rgba(178, 94, 83, 0.55);
+				background: rgba(113, 39, 35, 0.34);
+				color: #f0cfca;
+			}
+			footer {
+				border-top: 1px solid rgba(255, 255, 255, 0.07);
+				padding-top: 16px;
+				font-size: 12px;
+				line-height: 1.6;
+				color: #8d7c79;
+			}
+			footer b { color: #b9a5a2; font-weight: normal; }
+		</style>
+	</head>
+	<body>
+		<main>
+			<header>
+				<img src="./96.png" alt="">
+				<h1>Chess Assist</h1>
+			</header>
+			<div class="sub">Offline Edition · v28.5</div>
+			<p>This build runs entirely inside your browser. There is no account, no login, no billing and no server — nothing to connect to, and nothing that phones home.</p>
+			<div class="status">
+				<div>Premium features</div><div>Unlocked</div>
+				<div>STYLE mode</div><div>Unlocked</div>
+				<div>HUMAN mode</div><div>Local engine</div>
+				<div>Network / servers</div><div>None</div>
+			</div>
+			<div class="modes">
+				<span>HUNT</span><span>HUMAN</span><span>FUSION</span><span>NEURAL</span><span>STYLE</span>
+			</div>
+			<footer>
+				<b>Everything is local.</b> Arrows, evaluation and modes are computed on your machine by the bundled engine. Close this tab and keep playing.
+			</footer>
+		</main>
+	</body>
+</html>
